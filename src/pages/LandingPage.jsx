@@ -149,7 +149,7 @@ const LandingPage = () => {
         <div className="container mx-auto px-5 md:px-10 flex justify-between items-center">
           <div className="flex items-center gap-2">
             <span className="text-2xl font-bold text-amber-500">EG‑ZACT</span>
-            <span className="text-sm text-gray-300 hidden sm:inline">
+            <span className="text-sm text-gray-300 sm:inline">
               RC‑7390406
             </span>
           </div>
@@ -183,7 +183,7 @@ const LandingPage = () => {
             onClick={() => scrollToSection("contact")}
             className="bg-amber-500 hover:bg-amber-400 text-black font-semibold px-5 py-2 rounded-full transition text-sm md:text-base"
           >
-            Get a Quote
+            Contact Us
           </button>
         </div>
       </nav>
