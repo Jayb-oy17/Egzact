@@ -63,9 +63,25 @@ const LandingPage = () => {
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
+  // Inside the LandingPage component, replace the existing handleSubmit with:
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert(`Thank you, ${formData.name}! We’ll get back to you shortly.`);
+    const { name, phone, message } = formData;
+    const whatsappNumber = "2348164043985"; // Primary WhatsApp number (international format)
+
+    // Construct the WhatsApp message
+    const text = `Hello EG-ZACT,%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Message:* ${encodeURIComponent(message)}`;
+
+    // Open WhatsApp with the pre-filled message
+    window.open(`https://wa.me/${whatsappNumber}?text=${text}`, "_blank");
+
+    // Optional: Show a confirmation alert
+    alert(
+      "Thank you! You'll be redirected to WhatsApp to complete your inquiry.",
+    );
+
+    // Clear the form
     setFormData({ name: "", phone: "", message: "" });
   };
 
@@ -75,38 +91,38 @@ const LandingPage = () => {
     "Hello EG-ZACT, I'm interested in your furniture services.";
 
   // ----- Service data -----
- const services = [
-   {
-     icon: FaBed,
-     title: "Bedframes",
-     desc: "Luxury bedframes crafted for comfort and style.",
-   },
-   {
-     icon: FaCouch,
-     title: "Sofas",
-     desc: "Premium sofas that redefine living room elegance.",
-   },
-   {
-     icon: FaUtensils,
-     title: "Kitchen Cabinets",
-     desc: "Modern, durable cabinets tailored to your space.",
-   },
-   {
-     icon: FaChair,
-     title: "Dining Sets",
-     desc: "Sophisticated dining furniture for memorable meals.",
-   },
-   {
-     icon: FaDoorOpen,
-     title: "Doors",
-     desc: "High‑quality interior doors, custom made.",
-   },
-   {
-     icon: FaBuilding,
-     title: "Office Demarcation",
-     desc: "Efficient, stylish partitions for workspaces.",
-   },
- ];
+  const services = [
+    {
+      icon: FaBed,
+      title: "Bedframes",
+      desc: "Luxury bedframes crafted for comfort and style.",
+    },
+    {
+      icon: FaCouch,
+      title: "Sofas",
+      desc: "Premium sofas that redefine living room elegance.",
+    },
+    {
+      icon: FaUtensils,
+      title: "Kitchen Cabinets",
+      desc: "Modern, durable cabinets tailored to your space.",
+    },
+    {
+      icon: FaChair,
+      title: "Dining Sets",
+      desc: "Sophisticated dining furniture for memorable meals.",
+    },
+    {
+      icon: FaDoorOpen,
+      title: "Doors",
+      desc: "High‑quality interior doors, custom made.",
+    },
+    {
+      icon: FaBuilding,
+      title: "Office Demarcation",
+      desc: "Efficient, stylish partitions for workspaces.",
+    },
+  ];
 
   // ----- Portfolio images (Unsplash placeholders – replace with real images) -----
   const portfolioItems = [
@@ -149,9 +165,7 @@ const LandingPage = () => {
         <div className="container mx-auto px-5 md:px-10 flex justify-between items-center">
           <div className="flex items-center gap-2">
             <span className="text-2xl font-bold text-amber-500">EG‑ZACT</span>
-            <span className="text-sm text-gray-300 sm:inline">
-              RC‑7390406
-            </span>
+            <span className="text-sm text-gray-300 sm:inline">RC‑7390406</span>
           </div>
           <div className="hidden md:flex gap-8 text-gray-200">
             <button
